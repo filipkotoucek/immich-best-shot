@@ -26,7 +26,7 @@ Face detection has to be enabled in Immich, its results are used here.
 Check first that the image runs on your machine:
 
 ```bash
-docker run --rm --network none ghcr.io/filipkotoucek/immich-best-shot:v0.1.0 --selftest
+docker run --rm --network none ghcr.io/filipkotoucek/immich-best-shot:v0.1.1 --selftest
 ```
 
 Add it to the Immich `docker-compose.yml`:
@@ -37,7 +37,7 @@ services:
     networks: [default, best-shot]
 
   immich-best-shot:
-    image: ghcr.io/filipkotoucek/immich-best-shot:v0.1.0
+    image: ghcr.io/filipkotoucek/immich-best-shot:v0.1.1
     command: --apply --every 1   # days
     environment:
       IMMICH_URL: http://immich-server:2283
@@ -50,8 +50,8 @@ networks:
     internal: true
 ```
 
-The `internal` network matters: MediaPipe sends usage statistics to Google and cannot be told not to. In this network
-the container reaches Immich and nothing else.
+In the `internal` network the container reaches Immich and nothing else. It needs no internet, the models are in the image.
+Do not upgrade MediaPipe: newer versions do not run on a Raspberry Pi 4 and send usage statistics to Google.
 
 | Option | |
 | --- | --- |
@@ -80,7 +80,7 @@ light (30 %). All numbers are at the top of [`scoring.py`](scoring.py).
 ## Development
 
 ```bash
-uv venv --python 3.13 .venv && uv pip install --python .venv/bin/python -r requirements.txt pytest
+uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt pytest
 .venv/bin/python -m pytest
 ```
 
