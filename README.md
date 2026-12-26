@@ -43,6 +43,9 @@ services:
       IMMICH_URL: http://immich-server:2283
       IMMICH_API_KEY: ${BEST_SHOT_API_KEY}
     networks: [best-shot]
+    depends_on:
+      immich-server:
+        condition: service_healthy
     restart: unless-stopped
 
 networks:
